@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { BarChart3, BriefcaseBusiness, CheckSquare2, Database, ShieldCheck, UsersRound } from "lucide-react";
 import FlowPilotBrand from "@/components/flowpilot-brand";
+import OpenLiveDemo from "@/components/open-live-demo";
 import PublicFooter from "@/components/public-footer";
 
 export const metadata: Metadata = {
@@ -28,24 +29,29 @@ export default function HomePage() {
           <a href="#product">Product tour</a>
           <a href="#benefits">Benefits</a>
         </nav>
-        <Link className="flow-button flow-button-outline" href="/login">Live Demo</Link>
+        <Link className="flow-button flow-button-outline" href="/login">Sign in</Link>
       </header>
       <main>
         <section className="flow-hero flow-wrap">
           <div className="flow-hero-copy">
-            <p className="flow-kicker">Client operations for small teams</p>
-            <h1>From signed deal to <em>delivered work.</em></h1>
+            <p className="flow-kicker">Self-hosted CRM for agencies</p>
+            <h1>Your client pipeline,<br /><em>through delivery.</em></h1>
             <p>Manage your pipeline, projects and daily tasks in one self-hosted workspace built for agencies and independent teams.</p>
             <div className="flow-actions">
-              <Link className="flow-button" href="/login">Live Demo</Link>
-              <a className="flow-button flow-button-outline" href="#product">See the product</a>
+              <OpenLiveDemo />
+              <a className="flow-button flow-button-outline" href="#features">Explore features</a>
             </div>
             <p className="flow-hero-note">Explore a read-only workspace with sample data.</p>
           </div>
-          <figure className="flow-hero-preview">
-            <figcaption><span>FlowPilot workspace</span><span>Sample data</span></figcaption>
-            <Image src="/product/workspace-overview-round4.png" width={1920} height={1080} sizes="(min-width: 1000px) 58vw, 100vw" alt="Workspace overview with project and task counts, open pipeline and a won deal chart" priority />
-          </figure>
+          <aside className="handoff" aria-label="Example client handoff">
+            <header><span>Client handoff</span><span>Example workspace</span></header>
+            <h2>Website redesign</h2>
+            <ol>
+              <li><UsersRound /><div><strong>Opportunity won</strong><small>Client pipeline</small></div><b>Won</b></li>
+              <li><BriefcaseBusiness /><div><strong>Website redesign</strong><small>Linked project</small></div><b>Active</b></li>
+              <li><CheckSquare2 /><div><strong>Review homepage copy</strong><small>Delivery board</small></div><b>Review</b></li>
+            </ol>
+          </aside>
         </section>
         <section className="flow-features" id="features">
           <div className="flow-wrap">
@@ -93,8 +99,8 @@ export default function HomePage() {
         </section>
         <section className="flow-wrap flow-final">
           <h2>Get to know FlowPilot.</h2>
-          <p>Pick a demo role and open a workspace already filled with sample projects and client records.</p>
-          <Link href="/login" className="flow-button">Live Demo</Link>
+          <p>Explore a read-only workspace with sample projects and client records.</p>
+          <OpenLiveDemo />
         </section>
       </main>
       <PublicFooter />

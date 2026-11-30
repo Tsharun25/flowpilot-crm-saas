@@ -175,3 +175,40 @@ select {
   .task-filter-search { grid-column: auto; }
   .task-filter-actions { grid-column: 1 / -1; }
 }
+
+:root {
+  --flow-ink: #142e29;
+  --flow-muted: #51665f;
+  --flow-paper: #f8faf5;
+  --flow-line: #d8e3db;
+  --flow-accent: #126257;
+  --flow-accent-dark: #104b43;
+  --flow-tint: #e5f2e8;
+}
+.flow-hero { grid-template-columns: 1.05fr 1fr; gap: clamp(2rem,6vw,7rem); }
+.flow-hero h1 { font-size: clamp(3.15rem,5.7vw,6.5rem); letter-spacing: -.065em; }
+.flow-hero h1 em { font-family: Georgia,serif; font-weight: 400; font-style: italic; letter-spacing: -.075em; }
+.handoff, .flow-login-preview, .flow-sidebar {
+  background: radial-gradient(ellipse at top right,#26655a,transparent 72%),#103931;
+  color: white;
+}
+.handoff { padding: clamp(1.3rem,3vw,3rem); border-radius: 1.4rem; box-shadow: 0 24px 52px -30px #16493b88; }
+.handoff header, .handoff li { display: flex; align-items: center; gap: .9rem; }
+.handoff header { justify-content: space-between; border-bottom: 1px solid #ffffff36; padding-bottom: 1rem; font-size: .85rem; }
+.handoff header span:last-child { color: #c1ddc9; }
+.handoff h2 { font: normal clamp(2rem,3vw,3rem)/1.2 Georgia,serif; margin: 1.75rem 0; }
+.handoff ol { display: grid; gap: .6rem; }
+.handoff li { border-radius: .7rem; background: #f8fbf5; color: #143e33; padding: .95rem; }
+.handoff li svg { width: 1.25rem; flex: none; }
+.handoff li small { display: block; color: #51665f; }
+.handoff li b { margin-left: auto; font-size: .72rem; background: #e3eedc; border-radius: 2rem; padding: .3rem .6rem; }
+.flow-sidebar-label { color: #bbd7c9; }
+.flow-sidebar-link { color: #e6f4ec; }
+.flow-sidebar-link:hover { background: #21574b; }
+.flow-sidebar-link[aria-current="page"] { color: #12372c; background: #d7f1c6; }
+.premium-dashboard { background: #f2f5f2; }
+.premium-dashboard main .font-black { font-weight: 680; }
+.flow-workspace-notice { color: #265345; background: #eaf3e8; border-color: #cbdfd1; }
+.task-board > section { border-top: 3px solid #498670; }
+.flow-role:hover { border-color: #82aa99; }
+@media (max-width: 900px) { .flow-hero { grid-template-columns: 1fr; } }

@@ -104,21 +104,14 @@ export default async function DashboardPage() {
               key={stat.label}
               className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-xl hover:shadow-slate-200"
             >
-              <div className="flex items-start justify-between">
-                <div className="grid size-12 place-items-center rounded-2xl bg-slate-950 text-white">
-                  <Icon size={20} />
-                </div>
-
-
+              <div className="flex items-center justify-between gap-2">
+                <p className="text-sm font-semibold text-slate-600">{stat.label}</p>
+                <Icon size={19} className="text-teal-700" />
               </div>
-
-              <p className="mt-6 text-sm font-bold text-slate-500">
-                {stat.label}
-              </p>
-              <p className="mt-2 break-words text-xl font-black text-slate-950 sm:text-2xl">
+              <p className="mt-3 break-words text-2xl font-semibold tracking-tight text-slate-950">
                 {stat.value}
               </p>
-              <p className="mt-2 text-sm font-bold text-emerald-600">
+              <p className="mt-1 text-xs text-slate-500">
                 {stat.note}
               </p>
             </div>
@@ -145,8 +138,8 @@ export default async function DashboardPage() {
           {crmMetrics.hasWonData ? <AnalyticsChart data={crmMetrics.monthlyWon} currency={crmMetrics.currency} /> : <div className="grid h-80 place-items-center rounded-3xl border border-dashed border-slate-300 bg-slate-50 p-8 text-center"><div><p className="font-black text-slate-950">No won deals in {crmMetrics.year}</p><p className="mt-2 text-sm text-slate-500">The chart will update when a deal is marked Won.</p></div></div>}
         </div>
 
-        <div className="rounded-2xl bg-[#302047] p-6 text-white shadow-sm">
-          <p className="text-sm font-black text-violet-200">CRM Pulse</p>
+        <div className="rounded-2xl bg-[#123e39] p-6 text-white shadow-sm">
+          <p className="text-sm font-black text-teal-100">Sales pipeline</p>
           <h3 className="mt-4 break-words text-2xl font-black sm:text-3xl">
             {formatMoney(crmMetrics.openPipeline)}
           </h3>
@@ -154,11 +147,15 @@ export default async function DashboardPage() {
             Open pipeline includes Lead and Contacted opportunities only.
           </p>
 
+          <dl className="mt-6 grid gap-3 border-t border-white/20 pt-4 text-sm">
+            <div className="flex justify-between"><dt>Clients</dt><dd>{totalClients}</dd></div>
+            <div className="flex justify-between"><dt>Active tasks</dt><dd>{activeTasks}</dd></div>
+          </dl>
           <Link
             href="/dashboard/clients"
             className="mt-8 inline-flex rounded-2xl bg-white px-5 py-3 text-sm font-black text-slate-950"
           >
-            View CRM
+            Open client pipeline
           </Link>
         </div>
       </section>

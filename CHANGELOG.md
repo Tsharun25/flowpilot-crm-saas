@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.6.0 — 2026-11-30
+
+- Open the sample workspace directly from the public landing page.
+- Follow a client handoff in the landing preview and scan a more compact dashboard.
+- Updated the shared workspace and sign-in styling and marketplace gallery.
+
 ## 1.5.9 — 2026-11-24
 
 - Standardized primary actions and CSV controls, widened task search, and improved Kanban card layout across viewport sizes.

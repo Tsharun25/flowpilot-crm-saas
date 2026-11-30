@@ -32,7 +32,7 @@ These accounts belong only to the hosted read-only demo. Buyers must not copy or
 
 ## Features
 
-FlowPilot 1.5.9 ships the focused agency workflow described below. It remains a self-hosted starter.
+FlowPilot 1.6.0 ships the focused agency workflow described below. It remains a self-hosted starter.
 
 - User registration and login
 - Password hashing with bcryptjs
