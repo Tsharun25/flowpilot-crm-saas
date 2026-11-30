@@ -1,9 +1,11 @@
 "use client";
 
 import { getSession, signIn } from "next-auth/react";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 
 export default function OpenLiveDemo() {
+  const router = useRouter();
   const [opening, setOpening] = useState(false);
   const [failed, setFailed] = useState(false);
 
@@ -15,7 +17,8 @@ export default function OpenLiveDemo() {
         const result = await signIn("demo", { role: "OWNER", redirect: false });
         if (!result?.ok || result.error) throw new Error("Demo unavailable");
       }
-      window.location.assign("/dashboard");
+      router.push("/dashboard");
+      router.refresh();
     } catch {
       setFailed(true);
       setOpening(false);
