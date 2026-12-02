@@ -12,7 +12,7 @@ body {
 }
 
 ::selection {
-  background: #ded0fc;
+  background: #cee4d3;
   color: #251636;
 }
 
@@ -32,7 +32,7 @@ select {
 :where(a, button, input, select, textarea, summary):focus-visible {
   outline: 3px solid #0f172a;
   outline-offset: 2px;
-  box-shadow: 0 0 0 5px #c4a8fb;
+  box-shadow: 0 0 0 5px #99caba;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -67,7 +67,7 @@ select {
 .flow-button { display: inline-flex; min-height: 2.85rem; align-items: center; justify-content: center; padding: .7rem 1.15rem; border: 1px solid transparent; border-radius: .65rem; background: var(--flow-accent); color: white; font-size: .95rem; font-weight: 650; text-align: center; transition: background .18s, border-color .18s; }
 .flow-button:hover { background: var(--flow-accent-dark); }
 .flow-button-outline { color: var(--flow-ink); background: transparent; border-color: var(--flow-line); }
-.flow-button-outline:hover { background: var(--flow-tint); border-color: #cfc1f0; }
+.flow-button-outline:hover { background: var(--flow-tint); border-color: #9ab6a4; }
 .flow-kicker { color: var(--flow-accent-dark); font-size: .82rem; letter-spacing: .1em; font-weight: 750; text-transform: uppercase; }
 .flow-hero { display: grid; grid-template-columns: minmax(0, .78fr) minmax(0, 1.22fr); align-items: center; gap: clamp(1.5rem, 3vw, 3.25rem); padding-block: clamp(3rem, 6vw, 6rem); }
 .flow-hero h1 { max-width: 16ch; margin-top: 1.1rem; font-size: clamp(2.8rem, 4.2vw, 5rem); font-weight: 710; letter-spacing: -.068em; line-height: 1.04; }
@@ -75,7 +75,7 @@ select {
 .flow-hero-copy > p:not(.flow-kicker) { max-width: 30rem; margin-top: 1.45rem; color: var(--flow-muted); font-size: 1.08rem; line-height: 1.65; }
 .flow-hero-copy > p.flow-hero-note { margin-top: .9rem; font-size: .875rem; }
 .flow-actions { display: flex; flex-wrap: wrap; gap: .65rem; margin-top: 1.7rem; }
-.flow-hero-preview { min-width: 0; padding: .75rem; border-radius: 1.3rem; border: 1px solid #d8c9f0; background: linear-gradient(135deg, #f6f0ff, #ded0fc); box-shadow: 0 2rem 4.5rem -2.1rem #6d48b47a; }
+.flow-hero-preview { min-width: 0; padding: .75rem; border-radius: 1.3rem; border: 1px solid #d8c9f0; background: linear-gradient(135deg, #f6f0ff, #cee4d3); box-shadow: 0 2rem 4.5rem -2.1rem #6d48b47a; }
 .flow-hero-preview figcaption { display: flex; justify-content: space-between; gap: .5rem; padding: .25rem .4rem .75rem; color: #4d3d68; font-size: .82rem; font-weight: 650; }
 .flow-hero-preview img, .flow-tour img { width: 100%; height: auto; border: 1px solid var(--flow-line); border-radius: .75rem; background: white; }
 .flow-features { padding-block: clamp(3.5rem, 7vw, 7rem); background: white; border-block: 1px solid var(--flow-line); }
@@ -93,7 +93,7 @@ select {
 .flow-tour-grid figcaption strong { display: block; color: var(--flow-ink); }
 @media (min-width: 720px) { .flow-tour-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .flow-tour .flow-button { margin-top: 1.4rem; }
-.flow-tour img { box-shadow: 0 1.3rem 2.8rem -1.5rem #57389b55; }
+.flow-tour img { box-shadow: 0 1.3rem 2.8rem -1.5rem #295c4555; }
 .flow-benefits { display: grid; grid-template-columns: .9fr 1.1fr; gap: 2rem; padding: clamp(1.6rem, 5vw, 4.5rem); border-radius: 1.15rem; background: var(--flow-tint); }
 .flow-benefits ul { display: grid; gap: 1.15rem; }
 .flow-benefits li { display: flex; gap: 1rem; }
@@ -119,7 +119,7 @@ select {
 .flow-login { display: grid; grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr); min-height: 88vh; }
 .flow-login-preview { display: flex; flex-direction: column; justify-content: space-between; gap: 3rem; padding: clamp(2rem, 5vw, 5rem); background: radial-gradient(ellipse at 95% 85%, #653bad, transparent 75%), #251636; color: #fff; }
 .flow-login-preview h2 { max-width: 13ch; font-size: clamp(2.75rem, 4.3vw, 5rem); line-height: 1; letter-spacing: -.06em; font-weight: 650; }
-.flow-login-preview p { margin-block: 1rem 1.75rem; color: #e7dafa; }
+.flow-login-preview p { margin-block: 1rem 1.75rem; color: #d7ebe1; }
 .flow-login-preview img { width: 100%; height: auto; border: 5px solid #ffffff29; border-radius: 1rem; }
 .flow-login-form { align-self: center; width: min(100% - 3rem, 30rem); margin-inline: auto; padding-block: 2.5rem; }
 .flow-login-form h1 { font-size: clamp(2rem, 3vw, 3rem); font-weight: 740; letter-spacing: -.06em; }
@@ -129,7 +129,7 @@ select {
 .flow-role:hover { border-color: #ae99dc; background: var(--flow-tint); }
 .flow-role:disabled { opacity: .65; cursor: wait; }
 .flow-demo-badge { padding: .25rem .55rem; border-radius: .35rem; background: #e3f5eb; color: #205c3d; font-size: .8rem; font-weight: 650; white-space: nowrap; }
-.flow-field { width: 100%; min-height: 2.8rem; padding: .65rem .8rem; border: 1px solid #d5c9e4; border-radius: .65rem; background: white; }
+.flow-field { width: 100%; min-height: 2.8rem; padding: .65rem .8rem; border: 1px solid #bdd0c5; border-radius: .65rem; background: white; }
 .flow-form-progress, .flow-form-error { padding: .65rem .8rem; border-radius: .65rem; background: var(--flow-tint); color: var(--flow-accent-dark); font-size: .875rem; }
 .flow-form-error { background: #ffebef; color: #8c2241; }
 .flow-login-links { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .75rem; margin-top: 1.35rem; color: var(--flow-accent-dark); font-size: .875rem; font-weight: 650; }

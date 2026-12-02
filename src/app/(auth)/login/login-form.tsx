@@ -83,9 +83,9 @@ export default function LoginForm() {
       </section>
 
       <div className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.16em] text-slate-500">
-        <span className="h-px flex-1 bg-violet-100" />
+        <span className="h-px flex-1 bg-teal-100" />
         Or sign in with email
-        <span className="h-px flex-1 bg-violet-100" />
+        <span className="h-px flex-1 bg-teal-100" />
       </div>
 
       <form

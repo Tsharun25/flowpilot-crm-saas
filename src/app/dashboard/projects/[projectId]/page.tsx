@@ -119,7 +119,7 @@ export default async function ProjectDetailsPage({
             <p className="mt-4 max-w-3xl break-words leading-7 text-slate-500">
               {project.description || "No description added."}
             </p>
-            {project.client ? <Link href={`/dashboard/clients/${project.client.id}`} className="mt-4 inline-flex rounded-full bg-violet-50 px-3 py-2 text-sm font-black text-violet-900">Client: {project.client.name}</Link> : <p className="mt-4 text-sm font-bold text-slate-500">Internal project · no linked client</p>}
+            {project.client ? <Link href={`/dashboard/clients/${project.client.id}`} className="mt-4 inline-flex rounded-full bg-teal-50 px-3 py-2 text-sm font-black text-teal-900">Client: {project.client.name}</Link> : <p className="mt-4 text-sm font-bold text-slate-500">Internal project · no linked client</p>}
 
             <div className="mt-8 grid gap-4 md:grid-cols-3">
               <div className="rounded-3xl bg-slate-50 p-5">
@@ -161,7 +161,7 @@ export default async function ProjectDetailsPage({
                 aria-valuenow={progress}
               >
                 <div
-                  className="h-3 rounded-full bg-violet-700"
+                  className="h-3 rounded-full bg-teal-700"
                   style={{ width: `${progress}%` }}
                 />
               </div>
@@ -171,7 +171,7 @@ export default async function ProjectDetailsPage({
           <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
             <div className="mb-6 flex flex-col justify-between gap-3 md:flex-row md:items-center">
               <div>
-                <p className="text-sm font-bold uppercase tracking-wide text-violet-800">
+                <p className="text-sm font-bold uppercase tracking-wide text-teal-800">
                   Kanban
                 </p>
                 <h3 className="mt-1 text-2xl font-black text-slate-950">
@@ -325,7 +325,7 @@ export default async function ProjectDetailsPage({
                   name="title"
                   required
                   placeholder="Design homepage wireframe"
-                  className="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 font-medium outline-none transition focus:border-violet-500 focus:bg-white"
+                  className="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 font-medium outline-none transition focus:border-teal-500 focus:bg-white"
                 />
               </div>
 
@@ -341,7 +341,7 @@ export default async function ProjectDetailsPage({
                   name="description"
                   rows={4}
                   placeholder="Short task details..."
-                  className="w-full resize-none rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 font-medium outline-none transition focus:border-violet-500 focus:bg-white"
+                  className="w-full resize-none rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 font-medium outline-none transition focus:border-teal-500 focus:bg-white"
                 />
               </div>
 
@@ -357,7 +357,7 @@ export default async function ProjectDetailsPage({
                     id="new-task-status"
                     name="status"
                     defaultValue="TODO"
-                    className="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 font-medium outline-none transition focus:border-violet-500 focus:bg-white"
+                    className="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 font-medium outline-none transition focus:border-teal-500 focus:bg-white"
                   >
                     <option value="TODO">Todo</option>
                     <option value="IN_PROGRESS">In Progress</option>
@@ -377,7 +377,7 @@ export default async function ProjectDetailsPage({
                     id="new-task-priority"
                     name="priority"
                     defaultValue="MEDIUM"
-                    className="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 font-medium outline-none transition focus:border-violet-500 focus:bg-white"
+                    className="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 font-medium outline-none transition focus:border-teal-500 focus:bg-white"
                   >
                     <option value="LOW">Low</option>
                     <option value="MEDIUM">Medium</option>
@@ -419,7 +419,7 @@ export default async function ProjectDetailsPage({
                   name="name"
                   required
                   defaultValue={project.name}
-                  className="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 font-medium outline-none transition focus:border-violet-500 focus:bg-white"
+                  className="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 font-medium outline-none transition focus:border-teal-500 focus:bg-white"
                 />
               </div>
 
@@ -436,7 +436,7 @@ export default async function ProjectDetailsPage({
                   id="edit-project-status"
                   name="status"
                   defaultValue={project.status}
-                  className="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 font-medium outline-none transition focus:border-violet-500 focus:bg-white"
+                  className="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 font-medium outline-none transition focus:border-teal-500 focus:bg-white"
                 >
                   <option value="ACTIVE">Active</option>
                   <option value="COMPLETED">Completed</option>
@@ -456,7 +456,7 @@ export default async function ProjectDetailsPage({
                   name="description"
                   rows={4}
                   defaultValue={project.description || ""}
-                  className="w-full resize-none rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 font-medium outline-none transition focus:border-violet-500 focus:bg-white"
+                  className="w-full resize-none rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 font-medium outline-none transition focus:border-teal-500 focus:bg-white"
                 />
               </div>
 

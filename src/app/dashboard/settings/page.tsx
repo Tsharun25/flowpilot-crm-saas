@@ -114,7 +114,7 @@ export default async function SettingsPage() {
               name="name"
               required
               defaultValue={workspace.name}
-              className="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 font-medium outline-none transition focus:border-violet-500 focus:bg-white"
+              className="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 font-medium outline-none transition focus:border-teal-500 focus:bg-white"
             />
           ) : (
             <div className="break-all rounded-2xl border border-slate-200 bg-slate-100 px-4 py-3 font-medium text-slate-600">
@@ -174,7 +174,7 @@ export default async function SettingsPage() {
               key={stat.label}
               className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"
             >
-              <div className="grid size-12 place-items-center rounded-2xl bg-violet-100 text-violet-800">
+              <div className="grid size-12 place-items-center rounded-2xl bg-teal-100 text-teal-800">
                 <Icon size={20} />
               </div>
 
@@ -219,7 +219,7 @@ export default async function SettingsPage() {
                 name="name"
                 required
                 defaultValue={user.name || ""}
-                className="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 font-medium outline-none transition focus:border-violet-500 focus:bg-white"
+                className="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 font-medium outline-none transition focus:border-teal-500 focus:bg-white"
               />
             </div>
 
@@ -292,7 +292,7 @@ export default async function SettingsPage() {
         </div>
 
         <div className="rounded-2xl bg-gradient-to-br from-slate-950 to-slate-800 p-6 text-white shadow-xl shadow-slate-300">
-          <p className="text-sm font-black text-violet-200">FlowPilot CRM v{APP_VERSION}</p>
+          <p className="text-sm font-black text-teal-200">FlowPilot CRM v{APP_VERSION}</p>
           <h3 className="mt-3 text-2xl font-black">Ready for your workflow</h3>
           <p className="mt-3 text-sm leading-6 text-slate-300">
             Customize the brand, seed your workspace, and deploy with the

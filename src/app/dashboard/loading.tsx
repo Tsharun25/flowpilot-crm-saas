@@ -1,7 +1,7 @@
 export default function DashboardLoading() {
   return (
     <div role="status" aria-live="polite" aria-label="Loading dashboard">
-      <p className="mb-4 flex items-center gap-2 text-sm font-semibold text-violet-800"><span aria-hidden="true" className="size-4 animate-spin rounded-full border-2 border-violet-200 border-t-violet-700" />Loading workspace…</p>
+      <p className="mb-4 flex items-center gap-2 text-sm font-semibold text-teal-800"><span aria-hidden="true" className="size-4 animate-spin rounded-full border-2 border-teal-200 border-t-teal-700" />Loading workspace…</p>
       <div aria-hidden="true" className="animate-pulse space-y-8">
         <div className="space-y-3">
           <div className="h-4 w-24 rounded-full bg-slate-200" />

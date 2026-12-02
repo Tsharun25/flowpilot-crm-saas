@@ -57,7 +57,7 @@ export default async function ClientsPage({ searchParams }: { searchParams: Prom
     <div>
       <div className="mb-8 flex flex-col justify-between gap-4 xl:flex-row xl:items-end">
         <div>
-          <p className="text-sm font-bold uppercase tracking-wide text-violet-800">
+          <p className="text-sm font-bold uppercase tracking-wide text-teal-800">
             CRM
           </p>
           <h1 className="mt-2 text-2xl font-black tracking-tight text-slate-950 sm:text-3xl">
@@ -290,7 +290,7 @@ export default async function ClientsPage({ searchParams }: { searchParams: Prom
                 name="name"
                 required
                 placeholder="John Smith"
-                className="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 font-medium outline-none transition focus:border-violet-500 focus:bg-white"
+                className="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 font-medium outline-none transition focus:border-teal-500 focus:bg-white"
               />
             </div>
 
@@ -302,7 +302,7 @@ export default async function ClientsPage({ searchParams }: { searchParams: Prom
                 id="client-company"
                 name="company"
                 placeholder="Acme Inc."
-                className="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 font-medium outline-none transition focus:border-violet-500 focus:bg-white"
+                className="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 font-medium outline-none transition focus:border-teal-500 focus:bg-white"
               />
             </div>
 
@@ -315,7 +315,7 @@ export default async function ClientsPage({ searchParams }: { searchParams: Prom
                 name="email"
                 type="email"
                 placeholder="client@example.com"
-                className="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 font-medium outline-none transition focus:border-violet-500 focus:bg-white"
+                className="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 font-medium outline-none transition focus:border-teal-500 focus:bg-white"
               />
             </div>
 
@@ -334,7 +334,7 @@ export default async function ClientsPage({ searchParams }: { searchParams: Prom
                 required
                 defaultValue="0.00"
                 placeholder="5000.00"
-                className="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 font-medium outline-none transition focus:border-violet-500 focus:bg-white"
+                className="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 font-medium outline-none transition focus:border-teal-500 focus:bg-white"
               />
             </div>
 
@@ -346,7 +346,7 @@ export default async function ClientsPage({ searchParams }: { searchParams: Prom
                 id="client-status"
                 name="status"
                 defaultValue="LEAD"
-                className="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 font-medium outline-none transition focus:border-violet-500 focus:bg-white"
+                className="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 font-medium outline-none transition focus:border-teal-500 focus:bg-white"
               >
                 <option value="LEAD">Lead</option>
                 <option value="CONTACTED">Contacted</option>

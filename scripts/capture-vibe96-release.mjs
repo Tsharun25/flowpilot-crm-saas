@@ -84,7 +84,7 @@ try {
     ul { list-style: none; padding: 0; margin-top: 40px; }
     li { width: 310px; padding: 12px 0; border-top: 1px solid #ffffff40; font-size: 20px; }
     footer { position: absolute; bottom: 37px; }
-    img { position: absolute; width: 880px; top: 220px; left: 540px; border: 8px solid #cce7c8;
+    img { position: absolute; width: 784px; top: 214px; right: 46px; border: 8px solid #cce7c8;
       border-radius: 18px; box-shadow: 0 28px 70px #062b22; }
   </style><main>
     <header>Self-hosted software for agencies</header><h1>FlowPilot <span>CRM</span></h1>

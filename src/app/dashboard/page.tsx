@@ -123,7 +123,7 @@ export default async function DashboardPage() {
         <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm xl:col-span-2">
           <div className="mb-6 flex items-center justify-between">
             <div>
-              <p className="text-sm font-black uppercase tracking-wide text-violet-800">
+              <p className="text-sm font-black uppercase tracking-wide text-teal-800">
                 Analytics
               </p>
               <h3 className="mt-1 text-2xl font-black text-slate-950">
@@ -165,7 +165,7 @@ export default async function DashboardPage() {
           <h3 className="text-2xl font-black text-slate-950">
             Recent Projects
           </h3>
-          <Link href="/dashboard/projects" className="text-sm font-black text-violet-800">
+          <Link href="/dashboard/projects" className="text-sm font-black text-teal-800">
             View all
           </Link>
         </div>
@@ -183,7 +183,7 @@ export default async function DashboardPage() {
               <Link
                 key={project.id}
                 href={`/dashboard/projects/${project.id}`}
-                className="rounded-3xl border border-slate-200 bg-slate-50 p-5 transition hover:border-violet-300 hover:bg-white hover:shadow-sm"
+                className="rounded-3xl border border-slate-200 bg-slate-50 p-5 transition hover:border-teal-300 hover:bg-white hover:shadow-sm"
               >
                 <p className="break-words font-black text-slate-950">{project.name}</p>
                 <p className="mt-2 text-sm text-slate-500">

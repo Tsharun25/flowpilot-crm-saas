@@ -49,7 +49,7 @@ export default async function TasksPage({ searchParams }: { searchParams: Promis
   return (
     <div>
       <div className="mb-8">
-        <p className="text-sm font-bold uppercase tracking-wide text-violet-800">
+        <p className="text-sm font-bold uppercase tracking-wide text-teal-800">
           Tasks
         </p>
         <h1 className="mt-2 text-2xl font-black tracking-tight text-slate-950 sm:text-3xl">
@@ -109,10 +109,10 @@ export default async function TasksPage({ searchParams }: { searchParams: Promis
                       <article
                         key={task.id}
                         data-testid="workspace-task-card"
-                        className="rounded-xl border border-slate-200 bg-slate-50 p-3 transition hover:border-violet-300 hover:bg-white"
+                        className="rounded-xl border border-slate-200 bg-slate-50 p-3 transition hover:border-teal-300 hover:bg-white"
                       >
                         <p className="wrap-anywhere font-semibold leading-snug text-slate-950">{task.title}</p>
-                        <Link href={`/dashboard/projects/${task.projectId}`} className="mt-1 block wrap-anywhere text-sm font-medium text-violet-800 underline-offset-2 hover:underline">{task.project.name}</Link>
+                        <Link href={`/dashboard/projects/${task.projectId}`} className="mt-1 block wrap-anywhere text-sm font-medium text-teal-800 underline-offset-2 hover:underline">{task.project.name}</Link>
                         <span className={`mt-2 inline-flex rounded-md px-2 py-1 text-xs font-semibold ${getPriorityStyle(task.priority)}`}>
                           {task.priority}
                         </span>

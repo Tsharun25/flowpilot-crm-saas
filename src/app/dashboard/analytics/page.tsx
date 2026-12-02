@@ -21,7 +21,7 @@ export default async function AnalyticsPage({ searchParams }: { searchParams: Pr
   return (
     <div>
       <div className="mb-8">
-        <p className="text-sm font-black uppercase tracking-wide text-violet-800">
+        <p className="text-sm font-black uppercase tracking-wide text-teal-800">
           Analytics
         </p>
         <h1 className="mt-2 text-2xl font-black tracking-tight text-slate-950 sm:text-3xl">

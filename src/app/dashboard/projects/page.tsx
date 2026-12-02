@@ -44,7 +44,7 @@ export default async function ProjectsPage({ searchParams }: { searchParams: Pro
     <div>
       <div className="mb-8 flex flex-col justify-between gap-4 xl:flex-row xl:items-end">
         <div>
-          <p className="text-sm font-bold uppercase tracking-wide text-violet-800">
+          <p className="text-sm font-bold uppercase tracking-wide text-teal-800">
             Projects
           </p>
           <h1 className="mt-2 text-2xl font-black tracking-tight text-slate-950 sm:text-3xl">
@@ -102,7 +102,7 @@ export default async function ProjectsPage({ searchParams }: { searchParams: Pro
                   <Link
                     key={project.id}
                     href={`/dashboard/projects/${project.id}`}
-                    className="rounded-3xl border border-slate-200 bg-slate-50 p-5 transition hover:border-violet-300 hover:bg-white hover:shadow-sm"
+                    className="rounded-3xl border border-slate-200 bg-slate-50 p-5 transition hover:border-teal-300 hover:bg-white hover:shadow-sm"
                   >
                     <div className="flex items-start justify-between gap-4">
                       <div className="min-w-0">
@@ -112,7 +112,7 @@ export default async function ProjectsPage({ searchParams }: { searchParams: Pro
                         <p className="mt-2 line-clamp-2 break-words text-sm leading-6 text-slate-500">
                           {project.description || "No description added."}
                         </p>
-                        <p className="mt-2 text-xs font-black text-violet-800">{project.client ? `Client: ${project.client.name}` : "Internal project"}</p>
+                        <p className="mt-2 text-xs font-black text-teal-800">{project.client ? `Client: ${project.client.name}` : "Internal project"}</p>
                       </div>
 
                       <span
@@ -136,7 +136,7 @@ export default async function ProjectsPage({ searchParams }: { searchParams: Pro
 
                       <div className="h-2 rounded-full bg-slate-200">
                         <div
-                          className="h-2 rounded-full bg-violet-700"
+                          className="h-2 rounded-full bg-teal-700"
                           style={{ width: `${progress}%` }}
                         />
                       </div>
@@ -173,7 +173,7 @@ export default async function ProjectsPage({ searchParams }: { searchParams: Pro
                 name="name"
                 required
                 placeholder="Website Redesign"
-                className="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 font-medium outline-none transition focus:border-violet-500 focus:bg-white"
+                className="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 font-medium outline-none transition focus:border-teal-500 focus:bg-white"
               />
             </div>
 
@@ -189,7 +189,7 @@ export default async function ProjectsPage({ searchParams }: { searchParams: Pro
                 name="description"
                 rows={5}
                 placeholder="Short project summary..."
-                className="w-full resize-none rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 font-medium outline-none transition focus:border-violet-500 focus:bg-white"
+                className="w-full resize-none rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 font-medium outline-none transition focus:border-teal-500 focus:bg-white"
               />
             </div>
 
