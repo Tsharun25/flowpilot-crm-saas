@@ -29,16 +29,7 @@ npm start
 
 `npm start` requires `.env` and the standalone output produced by `npm run build`. Register the first production account at `/register`; it becomes owner only of its newly created workspace. Branding locations are documented in `HowToSetup.md`.
 
-Run schema synchronization from a trusted one-off environment, then:
-
-```bash
-docker build -t flowpilot-crm:1.5.5 .
-docker run -d --name flowpilot-crm --env-file .env -p 3000:3000 flowpilot-crm:1.5.5
-```
-
-Terminate HTTPS with Caddy, Nginx, or a managed load balancer. Do not expose MongoDB publicly. The Dockerfile is included, but Docker runtime verification is blocked on the current audit machine because Docker CLI is unavailable.
-
-The included `docker-compose.yml` initializes a local single-node `rs0` replica set. After it is healthy, run `docker compose exec app npx prisma db push`. To seed a dedicated non-production database, run the host command `DEMO_PASSWORD=<dedicated-value> npm run seed:demo` with `DATABASE_URL` pointed at that replica set; the standalone runtime image intentionally excludes development tooling.
+For Docker Compose, follow the [Docker installation steps in HowToSetup.md](HowToSetup.md#docker-compose-installation). Build both images, run `docker compose run --rm setup` once, then start the web app. Register your own workspace owner at `/register`. The optional sample workspace has separate instructions for a dedicated demo database. Terminate HTTPS with a reverse proxy before accepting public traffic.
 
 ## Upgrade and recovery
 

@@ -22,11 +22,10 @@ MongoDB must run as a replica set because Prisma transactions are used for contr
 npm ci
 npx prisma generate
 npx prisma db push
-npm run seed:demo
 npm run dev
 ```
 
-Open `http://localhost:3000`. The explicit `seed:demo` command creates the documented demo account using the dedicated `DEMO_PASSWORD` value from your private environment and marks its workspace with the persistent `isDemo` flag. For upgrades, the seed recognizes the documented legacy demo slug patterns once and then persists that marker. It deletes that demo workspace's existing projects, tasks, and clients, so run it only against a dedicated demo database. The public demo is read-only across project, task, client, note, conversion, profile, and workspace mutations; the server enforces this from the persisted workspace marker. Change or remove this account before accepting real users. Plain `npm run seed` intentionally refuses to delete data without the confirmation flag.
+Open `http://localhost:3000/register` and create your owner account. For a separate development demo database, the optional `seed:demo` command creates the documented demo account using the dedicated `DEMO_PASSWORD` value from your private environment and marks its workspace with the persistent `isDemo` flag. For upgrades, the seed recognizes the documented legacy demo slug patterns once and then persists that marker. It deletes that demo workspace's existing projects, tasks, and clients, so run it only against a dedicated demo database. The public demo is read-only across project, task, client, note, conversion, profile, and workspace mutations; the server enforces this from the persisted workspace marker. Change or remove this account before accepting real users. Plain `npm run seed` intentionally refuses to delete data without the confirmation flag.
 
 Demo reset scheduling is not built in. Run the reset manually or through infrastructure you control, and never reuse the demo database for real customer data.
 
@@ -66,33 +65,35 @@ Set `NEXTAUTH_URL`, `NEXT_PUBLIC_SITE_URL`, and `PASSWORD_RESET_ORIGIN` to the f
 4. Run `npx prisma db push` once against the production database before first use.
 5. Deploy, then set `NEXTAUTH_URL` to the final domain and redeploy.
 
-## Deployment route 2: Docker / VPS
+## Docker Compose installation
 
-For a one-command local self-hosted stack, copy `.env.example` to `.env`, replace every placeholder, and run:
+Start in the extracted project directory with Docker Engine and the Compose v2 plugin. For a new installation, copy `.env.example` to `.env`. For the bundled MongoDB service set the following value in that file:
 
-```bash
-docker compose up --build -d
-docker compose exec app npx prisma db push
+```dotenv
+DATABASE_URL=mongodb://mongo:27017/flowpilot?replicaSet=rs0
 ```
 
-The included Compose file starts MongoDB as a single-node `rs0` replica set for evaluation/self-hosting and connects the application to it. Do not expose MongoDB publicly. Production operators must add authentication, encrypted transport, backups, monitoring, and an appropriate multi-node/managed replica set.
-
-Before starting the application container, apply the Prisma schema/index definitions once from a trusted host or one-off container with the production `DATABASE_URL`:
+Set `NEXTAUTH_SECRET` and `RATE_LIMIT_SALT` to separate values generated with `openssl rand -hex 32`. For local testing use `http://localhost:3000` as the application origin. Configure the public HTTPS origin before deployment. Keep the MongoDB port private and back up existing databases before schema changes.
 
 ```bash
-npm ci
-npx prisma generate
-npx prisma db push
+docker compose build setup app
+docker compose run --rm setup
+docker compose up -d app
 ```
 
-Then build and run the image:
+The one-off `setup` service waits for the MongoDB primary and applies the Prisma schema and indexes. Wait for it to exit successfully before starting the app. Open `http://localhost:3000/register`, create your own account and sign in at `/login`. Your account owns its new workspace. This normal installation needs no demo password or sample data.
+
+### Optional sample workspace
+
+Use a dedicated non-production installation for sample data. Set its `DATABASE_URL` to a separate database such as `mongodb://mongo:27017/flowpilot_demo?replicaSet=rs0` in that installation's `.env`, then run the three installation commands above. From the same directory run:
 
 ```bash
-docker build -t flowpilot-crm .
-docker run -d --name flowpilot-crm -p 3000:3000 --env-file .env flowpilot-crm
+export DEMO_PASSWORD="$(openssl rand -hex 24)"
+docker compose run --rm -e DEMO_PASSWORD setup npm run seed:demo
+unset DEMO_PASSWORD
 ```
 
-Put Caddy, Nginx, or a managed load balancer in front of port 3000 for HTTPS. Back up MongoDB separately and never commit `.env`.
+The seed recreates the dedicated sample workspace on repeat runs. Open `/login` and choose a demo role. The one-off setup image contains the schema, generated client, seed source and tsx. The running web container only serves the application.
 
 ## First owner login and branding
 
@@ -168,7 +169,6 @@ The command requires a 12–128 character password containing uppercase, lowerca
 
 The guarded two-account audit tests fresh sessions, anonymous route protection, cross-workspace client/project reads, filtered export isolation, client-link selector isolation, one scoped write, and a nested task lookup. Run it only in an isolated test environment with `CONFIRM_ISOLATION_MUTATION=1`. Login attempts are limited per hashed IP/email pair and registration attempts per hashed IP through the shared MongoDB `RateLimit` collection. `RATE_LIMIT_SALT` must be private and consistent across instances. Add edge/WAF protection as an additional layer for high-risk deployments.
 
-The Docker route is documented but was `BLOCKED` in the current audit environment because the Docker CLI was unavailable. Test `docker build` and the running container on a Docker-capable host before claiming that route as verified.
 
 See [Security Policy](SECURITY.md), [Release Audit](AUDIT_REPORT.md), [Correction Report](FIX_REPORT.md), and [Third-Party Software Notices](THIRD_PARTY_NOTICES.md) before release.
 
@@ -176,4 +176,4 @@ See [Security Policy](SECURITY.md), [Release Audit](AUDIT_REPORT.md), [Correctio
 
 - `PrismaClientInitializationError`: verify the MongoDB URL and network allow-list.
 - Login redirects back to login: confirm `NEXTAUTH_SECRET` and the exact HTTPS `NEXTAUTH_URL`.
-- Empty dashboard: create data through the UI, or run `npm run seed:demo` only in a dedicated demo database.
+- Empty dashboard after registration: add a project or client to your new workspace. For a Docker demo installation, follow [Optional sample workspace](#optional-sample-workspace).

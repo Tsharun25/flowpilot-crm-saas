@@ -1,6 +1,10 @@
 # FlowPilot release audit evidence
 
-Latest audit snapshot: 2026-11-04
+## 1.6.1 Docker installation verification — 2026-12-15
+
+A clean GitHub-hosted runner built the shipped Compose images, applied the schema to an empty MongoDB replica set, opened the registration page, registered and signed in a new owner, and loaded the dashboard before any demo records existed. In a separate database, it ran the documented setup and seed commands, signed in through the Owner demo provider and verified the read-only dashboard. [Docker install run](https://github.com/Tsharun25/flowpilot-crm-saas/actions/runs/49578623119).
+
+Earlier audit snapshots follow.
 
 ## 1.5.5 submission evidence
 

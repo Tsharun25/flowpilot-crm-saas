@@ -32,7 +32,7 @@ These accounts belong only to the hosted read-only demo. Buyers must not copy or
 
 ## Features
 
-FlowPilot 1.6.0 ships the focused agency workflow described below. It remains a self-hosted starter.
+FlowPilot 1.6.1 ships the focused agency workflow described below. It remains a self-hosted starter.
 
 - User registration and login
 - Password hashing with bcryptjs
@@ -143,6 +143,8 @@ EMAIL_FROM="FlowPilot <no-reply@your-verified-domain.com>"
 
 ## Installation
 
+**Docker Compose:** follow the [container installation](HowToSetup.md#docker-compose-installation), then open `/register` to create your workspace owner. The commands below are for a local Node.js checkout.
+
 ```bash
 npm ci
 npx prisma generate
@@ -160,7 +162,7 @@ http://localhost:3000
 
 ## Seed Demo Data
 
-Run:
+Optional for a dedicated development demo database. For Docker, use the [one-off setup service](HowToSetup.md#optional-sample-workspace). From a local source checkout with `DEMO_PASSWORD` set, run:
 
 ```bash
 npm run seed:demo
@@ -219,7 +221,7 @@ After changing environment variables in Vercel, redeploy the project.
 
 Before processing real customer data, configure private production secrets, provision a supported MongoDB replica set, run the Prisma schema sync, replace the public demo credentials, and verify security, workspace isolation, accessibility, backups, and recovery in the target environment. FlowPilot is a self-hosted starter, not a security-audited or turnkey hosted service.
 
-Docker/VPS instructions are included, but the 1.5.9 release has not been built in Docker in the current audit environment because the Docker CLI is unavailable. The route is documented but runtime-unverified; do not advertise it as tested until it is exercised on a Docker-capable host.
+For Docker, follow the [Compose setup guide](HowToSetup.md#docker-compose-installation) and create the first owner account at `/register`. The optional demo uses a separate setup container.
 
 ---
 

@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.6.1 — 2026-12-15
+
+- Added a one-off Docker setup image for schema synchronization and optional non-production demo seeding.
+- Updated the Compose installation guide with the bundled replica-set URL and first owner registration at `/register`.
+
 ## 1.6.0 — 2026-11-30
 
 - Open the sample workspace directly from the public landing page.

@@ -1,4 +1,4 @@
-# FlowPilot CRM 1.6.0 release checklist
+# FlowPilot CRM 1.6.1 release checklist
 
 ## Local release checks
 
@@ -15,4 +15,4 @@
 - Confirm that listing copy, seller details, support and legal information reflect the deployment. Review the seller agreement shown during submission.
 - Compare the saved listing preview against the [release gallery](marketplace-assets/vibe96-v1.6) and check the Live Demo link before submitting the source ZIP.
 
-Docker runtime and real-inbox password recovery require separate verification before advertising either as tested.
+See AUDIT_REPORT.md for the Docker installation check. Real-inbox recovery requires verification with the configured sender.

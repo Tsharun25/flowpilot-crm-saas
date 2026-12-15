@@ -18,7 +18,7 @@ Billing, subscriptions, invoices, invitations, advanced team collaboration, auto
 
 ## Requirements
 
-Node.js 20.9 or newer, npm 10+, a MongoDB replica set, private environment values, schema synchronization, and buyer-operated hosting. Password-reset email additionally needs buyer-owned Resend credentials, a verified sender domain and an exact trusted HTTPS application origin. The Docker route is documented but was not runtime-tested on the current audit machine. Seller identity, support URL and price remain owner fields; review the current Vibe96 Standard License and Seller Agreement before signing.
+Node.js 20.9 or newer, npm 10+, a MongoDB replica set, private environment values, schema synchronization, and buyer-operated hosting. Password-reset email additionally needs buyer-owned Resend credentials, a verified sender domain and an exact trusted HTTPS application origin. The [Docker installation check](https://github.com/Tsharun25/flowpilot-crm-saas/actions/runs/49578623119) verifies owner registration on a fresh installation and optional read-only demo seeding. Seller identity, support URL and price remain owner fields; review the current Vibe96 Standard License and Seller Agreement before signing.
 
 ## Demo and screenshots
 
