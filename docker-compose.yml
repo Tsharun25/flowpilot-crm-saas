@@ -6,10 +6,29 @@ services:
     volumes:
       - flowpilot-mongo:/data/db
     healthcheck:
-      test: ["CMD-SHELL", "mongosh --quiet --eval 'try { rs.status().ok } catch (e) { rs.initiate({_id:\"rs0\",members:[{_id:0,host:\"mongo:27017\"}]}) }' | grep 1"]
+      test:
+        - CMD
+        - mongosh
+        - --quiet
+        - --eval
+        - |
+          if (db.hello().isWritablePrimary) quit(0);
+          try { rs.initiate({_id:"rs0",members:[{_id:0,host:"mongo:27017"}]}); } catch (_) {}
+          quit(1);
       interval: 5s
       timeout: 5s
       retries: 20
+
+  setup:
+    profiles: ["setup"]
+    build:
+      context: .
+      target: setup
+    environment:
+      DATABASE_URL: ${DATABASE_URL:-mongodb://mongo:27017/flowpilot?replicaSet=rs0}
+    depends_on:
+      mongo:
+        condition: service_healthy
 
   app:
     build: .
