@@ -5,6 +5,10 @@ import { BarChart3, BriefcaseBusiness, CheckSquare2, Database, ShieldCheck, User
 import FlowPilotBrand from "@/components/flowpilot-brand";
 import OpenLiveDemo from "@/components/open-live-demo";
 import PublicFooter from "@/components/public-footer";
+import { demoHost, demoScriptUrl } from "@/lib/vibe96";
+
+const hostedDemo = process.env.VERCEL_ENV === "production" &&
+  process.env.VERCEL_PROJECT_PRODUCTION_URL === demoHost;
 
 export const metadata: Metadata = {
   title: "FlowPilot CRM — From signed deal to delivered work",
@@ -104,6 +108,7 @@ export default function HomePage() {
         </section>
       </main>
       <PublicFooter />
+      {hostedDemo && <script src={demoScriptUrl} defer referrerPolicy="no-referrer" />}
     </div>
   );
 }

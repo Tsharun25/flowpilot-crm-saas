@@ -1,4 +1,5 @@
 export const demoHost = "flowpilot-crm-saas.vercel.app";
+export const demoScriptUrl = "https://vibe96.com/js/v96-demo.js";
 export const previewCookie = "__Host-flowpilot-preview";
 
 export function inDemoFrame() {
