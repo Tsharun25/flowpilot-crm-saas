@@ -1,8 +1,7 @@
 import type { ClientStatus, Prisma, ProjectStatus } from "@prisma/client";
-import { getServerSession } from "next-auth";
 import { NextRequest } from "next/server";
 
-import { authOptions } from "@/lib/auth";
+import { getWorkspaceSession } from "@/lib/preview-auth";
 import { createCsv } from "@/lib/csv";
 import { centsToDollars, getDealValueCents } from "@/lib/crm-metrics";
 import { prisma } from "@/lib/prisma";
@@ -15,7 +14,7 @@ function response(resource: string, csv: string) {
 }
 
 export async function GET(request: NextRequest, { params }: { params: Promise<{ resource: string }> }) {
-  const session = await getServerSession(authOptions);
+  const session = await getWorkspaceSession();
   if (!session?.user?.id) return new Response("Unauthorized", { status: 401 });
   const membership = await prisma.membership.findFirst({ where: { userId: session.user.id }, orderBy: { createdAt: "asc" }, select: { workspaceId: true } });
   if (!membership) return new Response("Forbidden", { status: 403 });

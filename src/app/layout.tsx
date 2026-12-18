@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
+import DemoInsights from "@/components/demo-insights";
 import { Toaster } from "sonner";
 import { getSiteUrl } from "@/lib/site";
 
@@ -58,6 +59,7 @@ export default function RootLayout({
           closeButton
           expand
         />
+        <DemoInsights />
       </body>
     </html>
   );

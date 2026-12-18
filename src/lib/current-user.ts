@@ -1,13 +1,12 @@
 import { redirect } from "next/navigation";
-import { getServerSession } from "next-auth";
 
-import { authOptions } from "@/lib/auth";
+import { getWorkspaceSession } from "@/lib/preview-auth";
 import { assertWorkspaceManagerRole } from "@/lib/authorization-policy";
 import { prisma } from "@/lib/prisma";
 import "server-only";
 
 export async function getCurrentUserWithWorkspace() {
-  const session = await getServerSession(authOptions);
+  const session = await getWorkspaceSession();
 
   if (!session?.user?.id) {
     redirect("/login");

@@ -2,9 +2,8 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { getServerSession } from "next-auth";
 import FlowPilotBrand from "@/components/flowpilot-brand";
-import { authOptions } from "@/lib/auth";
+import { getWorkspaceSession, isPreviewRequest } from "@/lib/preview-auth";
 import LoginForm from "./login-form";
 
 export const metadata: Metadata = {
@@ -13,9 +12,10 @@ export const metadata: Metadata = {
 };
 
 export default async function LoginPage() {
-  const session = await getServerSession(authOptions);
+  const session = await getWorkspaceSession();
   if (session?.user) redirect("/dashboard");
 
+  const preview = await isPreviewRequest();
   return (
     <main className="flow-login">
       <section className="flow-login-preview" aria-labelledby="login-preview-title">
@@ -29,12 +29,14 @@ export default async function LoginPage() {
       <section className="flow-login-form" aria-labelledby="login-title">
         <div className="flow-login-mobile-brand"><FlowPilotBrand /></div>
         <h1 id="login-title">Sign in to FlowPilot</h1>
-        <p>Use your account or choose a demo role below.</p>
-        <LoginForm />
-        <div className="flow-login-links">
-          <Link href="/forgot-password">Forgot password?</Link>
-          <Link href="/register">Create an account</Link>
-        </div>
+        <p>{preview ? "Choose a read-only demo role." : "Use your account or choose a demo role below."}</p>
+        <LoginForm preview={preview} />
+        {!preview && (
+          <div className="flow-login-links">
+            <Link href="/forgot-password">Forgot password?</Link>
+            <Link href="/register">Create an account</Link>
+          </div>
+        )}
       </section>
     </main>
   );
